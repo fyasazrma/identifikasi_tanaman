@@ -1,65 +1,165 @@
 import Image from "next/image";
+import Link from "next/link";
+import {
+  ScanSearch,
+  Bug,
+  Leaf,
+  ClipboardList,
+  Sparkles,
+  Play,
+  Sun,
+  Sprout,
+  Users,
+  ShieldCheck,
+  Star
+} from "lucide-react";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <main className="landing-page">
+      <nav className="navbar">
+        <Link href="/" className="brand">
+          <Image src="/logo.png" alt="" width={190} height={60} />
+        </Link>
+
+        <div className="nav-menu">
+          <a href="#" className="active">Beranda</a>
+          <a href="#fitur">Fitur</a>
+          <a href="#cara-kerja">Cara Kerja</a>
+          <a href="#artikel">Artikel</a>
+          <a href="#tentang">Tentang</a>
+        </div>
+      </nav>
+
+      <section className="hero">
+        <div className="hero-text">
+          <div className="badge">
+            <Sparkles size={17} />
+            <span>AI Plant Care Assistant</span>
+          </div>
+
+          <h1>
+            Identifikasi Tanaman
+            <br />
+            dan Deteksi Hama
+            <br />
+            dengan <span>AI</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+          <p>
+            Upload foto tanaman Anda, AI kami akan mengenali jenis tanaman,
+            mendeteksi hama atau penyakit, serta memberikan panduan perawatan
+            terbaik.
           </p>
+
+          <div className="hero-buttons">
+            <Link href="/dashboard" className="btn-primary">
+              <Leaf size={19} />
+              Mulai Identifikasi
+            </Link>
+
+            <a href="#fitur" className="btn-secondary">
+              <Play size={18} />
+              Pelajari Lebih Lanjut
+            </a>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="hero-image">
+  <Image
+  src="/plant.png"
+  alt="Plant"
+  width={0}
+  height={0}
+  sizes="100vw"
+  className="plant-img"
+  priority
+/>
+</div>
+      </section>
+
+      <section className="features" id="fitur">
+        <div className="section-title">
+          <h2>Fitur Unggulan</h2>
+          <p>Semua yang Anda butuhkan untuk merawat tanaman dengan lebih mudah</p>
         </div>
-      </main>
-    </div>
+
+        <div className="feature-grid">
+          <div className="feature-card">
+            <div className="feature-icon">
+              <ScanSearch size={36} />
+            </div>
+            <div>
+              <h3>Identifikasi Tanaman</h3>
+              <p>AI mengenali berbagai jenis tanaman dengan akurasi tinggi hanya dari foto.</p>
+            </div>
+          </div>
+
+          <div className="feature-card">
+            <div className="feature-icon">
+              <Bug size={36} />
+            </div>
+            <div>
+              <h3>Deteksi Hama & Penyakit</h3>
+              <p>Mendeteksi hama dan penyakit pada tanaman beserta tingkat risikonya.</p>
+            </div>
+          </div>
+
+          <div className="feature-card">
+            <div className="feature-icon">
+              <Leaf size={36} />
+            </div>
+            <div>
+              <h3>Panduan Perawatan</h3>
+              <p>Dapatkan panduan perawatan lengkap sesuai jenis tanaman Anda.</p>
+            </div>
+          </div>
+
+          <div className="feature-card">
+            <div className="feature-icon">
+              <ClipboardList size={36} />
+            </div>
+            <div>
+              <h3>Riwayat Identifikasi</h3>
+              <p>Simpan dan lihat kembali semua hasil identifikasi tanaman Anda.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="stats">
+        <div className="stat-item">
+          <Sprout size={42} />
+          <div>
+            <h3>50.000+</h3>
+            <p>Tanaman Teridentifikasi</p>
+          </div>
+        </div>
+
+        <div className="stat-item">
+          <Users size={42} />
+          <div>
+            <h3>10.000+</h3>
+            <p>Pengguna Aktif</p>
+          </div>
+        </div>
+
+        <div className="stat-item">
+          <ShieldCheck size={42} />
+          <div>
+            <h3>98%</h3>
+            <p>Akurasi AI</p>
+          </div>
+        </div>
+
+        <div className="stat-item">
+          <Star size={42} />
+          <div>
+            <h3>4.9/5</h3>
+            <p>Rating Pengguna</p>
+          </div>
+        </div>
+      </section>
+    </main>
   );
 }
