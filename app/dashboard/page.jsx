@@ -767,60 +767,151 @@ function TanamanSaya() {
 }
 
 function Artikel() {
-  const articles = [
+  const [keyword, setKeyword] = useState("");
+  const [articles, setArticles] = useState([]);
+  const [loadingArticles, setLoadingArticles] = useState(false);
+
+  const categories = [
+    "Hama Tomat",
+    "Perawatan Cabai",
+    "Penyakit Daun",
+    "Pupuk Tanaman",
+    "Perawatan Monstera",
+    "Hama Mentimun",
+  ];
+
+  const popularArticles = [
     {
-      title: "Cara Merawat Tanaman Cabai agar Tidak Mudah Layu",
-      category: "Perawatan",
-      date: "11 Juni 2026",
-      desc: "Pelajari cara penyiraman, pemupukan, dan pencahayaan yang tepat untuk tanaman cabai.",
-    },
-    {
-      title: "Mengatasi Kutu Daun dengan Bahan Alami",
+      title: "Cara Mengatasi Hama Tomat",
       category: "Hama",
-      date: "10 Juni 2026",
-      desc: "Kutu daun dapat merusak tanaman. Ketahui cara mengatasinya dengan neem oil dan air sabun ringan.",
+      image: "/tomat.jpg",
     },
     {
-      title: "Jenis Media Tanam yang Cocok untuk Tanaman Hias",
-      category: "Tanaman Hias",
-      date: "9 Juni 2026",
-      desc: "Media tanam yang baik membantu akar bernapas dan mencegah busuk akar.",
+      title: "Panduan Merawat Cabai Rawit",
+      category: "Perawatan",
+      image: "/cabai.jpg",
     },
     {
-      title: "Penyebab Daun Menguning dan Cara Mengatasinya",
+      title: "Penyakit Daun Monstera",
       category: "Penyakit",
-      date: "8 Juni 2026",
-      desc: "Daun menguning bisa disebabkan oleh kurang nutrisi, kelebihan air, atau serangan hama.",
+      image: "/monstera.jpg",
+    },
+    {
+      title: "Cara Merawat Mangga",
+      category: "Perawatan",
+      image: "/mangga.jpg",
     },
   ];
+
+  const getArticles = async (customKeyword) => {
+    const searchKeyword = customKeyword || keyword;
+
+    if (!searchKeyword.trim()) {
+      alert("Masukkan kata kunci artikel dulu");
+      return;
+    }
+
+    setLoadingArticles(true);
+
+    try {
+      const response = await fetch(
+        `/api/articles?q=${encodeURIComponent(searchKeyword)}`
+      );
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        alert(data.message || "Gagal membuat artikel");
+        return;
+      }
+
+      setArticles(data.articles);
+    } catch (error) {
+      alert("Gagal menghubungkan ke server artikel");
+    } finally {
+      setLoadingArticles(false);
+    }
+  };
 
   return (
     <>
       <Header
         title="Artikel"
-        desc="Tips, panduan, dan informasi seputar tanaman."
+        desc="Buat artikel edukasi otomatis menggunakan AI sesuai topik tanaman."
       />
 
-      <div className="article-page-grid">
-        {articles.map((item) => (
-          <div className="article-new-card" key={item.title}>
-            <div className="article-cover">
-              <Newspaper size={48} />
-            </div>
+      <div className="article-search-box">
+        <input
+          type="text"
+          placeholder="Contoh: hama tomat, perawatan cabai, penyakit daun..."
+          value={keyword}
+          onChange={(e) => setKeyword(e.target.value)}
+        />
 
-            <div className="article-body">
-              <span>{item.category}</span>
-              <h3>{item.title}</h3>
-              <p>{item.desc}</p>
+        <button onClick={() => getArticles()}>
+          {loadingArticles ? "Membuat..." : "Buat Artikel AI"}
+        </button>
+      </div>
 
-              <div className="article-footer">
-                <small>{item.date}</small>
-                <button>Baca</button>
-              </div>
-            </div>
-          </div>
+      <div className="article-categories">
+        {categories.map((item) => (
+          <button
+            key={item}
+            onClick={() => {
+              setKeyword(item);
+              getArticles(item);
+            }}
+          >
+            {item}
+          </button>
         ))}
       </div>
+
+      {articles.length === 0 && (
+        <>
+          <h2 className="article-section-title">Artikel Populer</h2>
+
+          <div className="popular-grid">
+            {popularArticles.map((item, index) => (
+              <div className="popular-card" key={index}>
+                <img src={item.image} alt={item.title} />
+
+                <div className="popular-body">
+                  <span>{item.category}</span>
+                  <h3>{item.title}</h3>
+                </div>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+
+      {articles.length > 0 && (
+        <div className="article-page-grid">
+          {articles.map((item, index) => (
+            <div className="article-new-card" key={index}>
+              <div className="article-cover">
+                <Newspaper size={48} />
+              </div>
+
+              <div className="article-body">
+                <span>{item.category}</span>
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+
+                <div className="article-tips">
+                  <b>Tips:</b>
+                  <p>{item.tips}</p>
+                </div>
+
+                <div className="article-footer">
+                  <small>{item.date}</small>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
     </>
   );
 }
