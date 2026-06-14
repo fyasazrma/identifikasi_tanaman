@@ -58,7 +58,11 @@ Balas HANYA JSON valid tanpa markdown:
 }
 `;
 
-    const result = await model.generateContent([
+    let result;
+
+for (let i = 0; i < 3; i++) {
+  try {
+    result = await model.generateContent([
       prompt,
       {
         inlineData: {
@@ -67,6 +71,14 @@ Balas HANYA JSON valid tanpa markdown:
         },
       },
     ]);
+
+    break;
+  } catch (error) {
+    if (i === 2) throw error;
+
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+  }
+}
 
     const text = result.response.text();
 
